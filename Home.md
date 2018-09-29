@@ -1,6 +1,6 @@
 Welcome to the intelligent-music-recommender wiki!
 
 * [Knowledge Representation](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Knowledge-Representation)
-* [NLP/NLU](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/_new)
+* [NLP/NLU](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/NLP-NLU)
 
 
