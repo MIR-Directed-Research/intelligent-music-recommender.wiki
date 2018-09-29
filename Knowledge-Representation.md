@@ -45,7 +45,7 @@ Based on the features above, two main requirements arise:
 
 This presentation contributes to strength of candidacy of **semantic networks** as a knowledge representation approach for our problem. Notable points include:
 - The concept of a **Triple Store** as the underlying representation of a semantic network.
-- SPARQL for querying the semantic web.
+- SPARQL for querying RDF (XML based) metadata, a format used in KR systems.
 
 
 ## Knowledge Representation meets Databases (c.2007)
