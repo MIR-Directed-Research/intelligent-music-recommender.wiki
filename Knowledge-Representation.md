@@ -1,10 +1,4 @@
-After some preliminary reading about knowledge representation databases, **semantic webs** appears to be a good candidate. Some related terminology and technologies:
-
-- Triple Store
-- SPARQL
-
 # Features
-
 ## Core Functionality
 
 Answer questions like:
@@ -47,6 +41,12 @@ Based on the features above, two main requirements arise:
 - Attention is due to how the queries will be constructed.
 
 # Research Materials
+## [Python Programming & the Semantic Web](http://www2.imm.dtu.dk/pubdb/views/edoc_download.php/6148/pdf)
+
+This presentation contributes to strength of candidacy of **semantic networks** as a knowledge representation approach for our problem. Notable points include:
+- The concept of a **Triple Store** as the underlying representation of a semantic network.
+- SPARQL for querying the semantic web.
+
 
 ## Knowledge Representation meets Databases (c.2007)
 
