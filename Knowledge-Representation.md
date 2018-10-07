@@ -17,6 +17,12 @@ Answer questions like:
 - What are some songs **similar** to "Despacito"?
   - Requires knowledge about similarity between songs based on **various attributes**
 
+### Tech
+#### Database
+* RDBMS or some RDF database
+* SPARQL is W3-recommended recommended for semantic webs; its a query language for RDF databases
+  * but, according the SPARQL Wikipedia page, tools exist to translate SPARQL -> SQL
+
 ## Stretch Goals
 
 Assuming that the requirements mentioned earlier are reasonably attainable in this project's time frame, here are some other features that we assume to be more difficult:
