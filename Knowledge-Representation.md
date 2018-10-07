@@ -44,6 +44,16 @@ Based on the features above, two main requirements arise:
 - Attention is due to how the queries will be constructed.
 
 # Research Materials
+## [ConceptNet](conceptnet.io)
+### Overview
+ConceptNet is a semantic network represents "general knowledge"; internally, it represents the meaning of words and phrases with numerous different [*relations*](https://github.com/commonsense/conceptnet5/wiki/Relations). It is almost certainly broader in scope than our project, where we just want to represent relationships between songs, artists, albums, etc.
+* Notably, it supports multiple languages
+
+### Technology
+This part was really interesting, since it's not yet clear to us how we are going to implement our KR database system!
+* Uses PostgreSQL
+* Uses a REST API for querying, deeming SPARQL infeasibly inefficient
+
 ## [Python Programming & the Semantic Web](http://www2.imm.dtu.dk/pubdb/views/edoc_download.php/6148/pdf)
 
 This presentation contributes to strength of candidacy of **semantic networks** as a knowledge representation approach for our problem. Notable points include:
