@@ -1,3 +1,6 @@
+# Abstract
+The Knowledge Representation component of our system will play a central role in the app's functionality. This section documents relevant work.
+
 # Features
 ## Core Functionality
 
