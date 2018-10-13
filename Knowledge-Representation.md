@@ -62,6 +62,12 @@ This part was really interesting, since it's not yet clear to us how we are goin
 * Uses PostgreSQL
 * Uses a REST API for querying, deeming SPARQL infeasibly inefficient
 
+### From Google Groups Discussions
+>  Very little of what we actually do with ConceptNet requires
+complex joins. For now I'd recommend sticking with sqlite; let us know
+if there's something that's painfully slow.
+
+
 ## [Python Programming & the Semantic Web](http://www2.imm.dtu.dk/pubdb/views/edoc_download.php/6148/pdf)
 
 This presentation contributes to strength of candidacy of **semantic networks** as a knowledge representation approach for our problem. Notable points include:
