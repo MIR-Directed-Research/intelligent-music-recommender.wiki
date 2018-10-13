@@ -17,7 +17,7 @@ To make a virtualenv with python3:
 ```
 cd ~/code/intelligent-music-recommender
 pip install virtualenvwrapper
-mkvirtualenv --python=/usr/bin/python3 intelligent-music-recommender
+mkvirtualenv --python=/usr/bin/python3.5 intelligent-music-recommender
 ```
 
 To install the dependencies:
