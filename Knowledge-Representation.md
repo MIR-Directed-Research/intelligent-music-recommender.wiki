@@ -9,7 +9,7 @@ Answer questions like:
 - Who is the **artist** of the song "Despacito"?
   - Requires basic knowledge about songs, artists, releases, etc.
   - Which potentially includes determining *which* "Despacito" is being referenced
-  - This is the easiest kind of query because its result doesn't change as the knowledge base grows.
+  - This is the easiest kind of query because it depends minimally on the overall contents of the knowledge base.
 
 - What are some songs **faster than** "Despacito"?
   - Requires knowledge about relations between songs based on **single attributes**.
