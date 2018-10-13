@@ -19,6 +19,10 @@ Answer questions like:
 
 ## Tech
 ### Database
+For the sake of simplicity, we'll use an RDBMS instead of an RDF database. As demonstrated by [ConceptNet's schema](https://github.com/commonsense/conceptnet5/blob/master/conceptnet5/db/schema.py), we can simply use a relational model to represent the semantic network itself.
+
+ConceptNet concerns meaning of words and phrases: a homogenous domain. However, our domain-specific semantic network must deal with a heterogenous mix of entities: songs, artists, genres, and more. Nonetheless, we likely want to abstract them all into a `node` entity in the semantic network. This would allow us to create relations between songs and artists, which would allow us...
+
 * RDBMS or some RDF database
 * SPARQL is W3-recommended recommended for semantic webs; its a query language for RDF databases
   * but, according the SPARQL Wikipedia page, tools exist to translate SPARQL -> SQL
