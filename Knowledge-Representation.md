@@ -11,11 +11,21 @@ Answer questions like:
   - Which potentially includes determining *which* "Despacito" is being referenced
   - This is the easiest kind of query because it depends minimally on the overall contents of the knowledge base.
 
-- What are some songs **faster than** "Despacito"?
+- What are some songs **similar** to "Despacito"?
+  - Requires knowledge about similarity between songs based on **various attributes** (though the representation is ultimately an edge between song nodes in the semantic network)
+  - Certainly, this kind of query **can change** as the knowledge base grows.
+
+- What are some songs **faster** than "Despacito"?
   - Requires knowledge about relations between songs based on **single attributes**.
   - Certainly, this kind of query **can change** as the knowledge base grows.
-- What are some songs **similar** to "Despacito"?
-  - Requires knowledge about similarity between songs based on **various attributes**
+
+- What are some songs **similar** to and **faster** than "Despacito"?
+  - Synthesis of previous two queries
+
+## Complex Functionality
+- What are some songs by Justin Timberlake that are similar to songs by Justin Bieber?
+- What are some songs that are more obscure than "Despacito"?
+  - This info is not easily represented by the semantic network; instead, we've decided to maintain more traditional relations for songs and artists, from which we could get info about obscurity based on play count
 
 ## Tech
 ### Database
