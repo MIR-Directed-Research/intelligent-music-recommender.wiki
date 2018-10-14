@@ -58,7 +58,7 @@ CREATE TABLE nodes(
     node_type varchar(50),
 
    -- surrogate key, since attributes are not enough to uniquely identify
-    node_id GUID PRIMARY KEY
+    uri GUID PRIMARY KEY
 );
 
 CREATE TABLE relations(
@@ -69,17 +69,17 @@ CREATE TABLE relations(
 );
 
 CREATE TABLE edges(
-    source nodes NOT NULL REFERENCES nodes(node_name, node_type),
-    dest nodes NOT NULL,
-    rel relations NOT NULL,
+    source nodes NOT NULL REFERENCES nodes(uri),
+    dest nodes NOT NULL REFERENCES nodes(uri),
+    rel varchar(40) NOT NULL REFERENCES relations(rel_type),
     -- e.g. similarity score
     -- NOTE: irrelevant for "is by" relation between a song and an artist
     score real
 )
 ```
 In addition to the tables above, which implement the semantic network, we want the more traditional `songs` and `artists` tables:
-* `songs (name, node_id FK node, genre, artist FK artist, length, popularity, date, ...)`
-* `artists (name, node_id FK node, born, died, genres, ...)`
+* `songs (name, uri FK node, genre, artist FK artist, length, popularity, date, ...)`
+* `artists (name, uri FK node, born, died, genres, ...)`
 
 With this schema, we could answer the question: "Play songs like despacito that are faster and more obscure" with the following rough procedure:
 1. Get all edges with `source="Despacito"` and `rel.type="is similar to"`
