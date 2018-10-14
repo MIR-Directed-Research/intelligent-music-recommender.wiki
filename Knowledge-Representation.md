@@ -27,16 +27,6 @@ Answer questions like:
 - What are some songs that are more obscure than "Despacito"?
   - This info is not easily represented by the semantic network; and so, we've decided to maintain more traditional relations for songs and artists *on the side*, from which we could get info about obscurity based on play count
 
-# Tech
-## Database Technology and Schema
-For the sake of simplicity, we'll use an RDBMS instead of an RDF database. As demonstrated by [ConceptNet's schema](https://github.com/commonsense/conceptnet5/blob/master/conceptnet5/db/schema.py), we can simply use a relational model to represent the semantic network itself.
-
-ConceptNet concerns meaning of words and phrases: a homogenous domain. However, our domain-specific semantic network must deal with a heterogenous mix of entities: songs, artists, genres, and more. Nonetheless, we likely want to abstract them all into a `node` entity in the semantic network. 
-
-This would allow us to create relations between songs and artists, which would allow us...
-
-The RDF DB + SPARQL combo appears several times in discussion about semantic networks, but we've decided that an RDBMS will suffice for now.
-
 ## Stretch Goals
 
 Assuming that the requirements mentioned earlier are reasonably attainable in this project's time frame, here are some other features that we assume to be more difficult:
@@ -46,6 +36,57 @@ Assuming that the requirements mentioned earlier are reasonably attainable in th
 - What are some songs that are **faster** and **more obscure** than "Despacito"?
   - Requires knowledge about relative popularity of music
   - Requires ability to find intersection of two requirements
+
+# Tech
+## Database 
+### Overview
+For the sake of simplicity, we'll use an RDBMS instead of an RDF database. As demonstrated by [ConceptNet's schema](https://github.com/commonsense/conceptnet5/blob/master/conceptnet5/db/schema.py), we can simply use a relational model to represent the semantic network itself.
+
+ConceptNet concerns meaning of words and phrases: a homogenous domain. However, our domain-specific semantic network must deal with a heterogenous mix of entities: songs, artists, genres, and more. Nonetheless, we likely want to abstract them all into a `node` entity in the semantic network. 
+
+This would allow us to create relations between songs and artists, which would allow us...
+
+The RDF DB + SPARQL combo appears several times in discussion about semantic networks, but we've decided that an RDBMS will suffice for now.
+
+### Schema & Queries
+```sql
+CREATE TABLE nodes(
+    -- e.g. "Despacito", "Justin Bieber", "Pop"
+    node_name varchar(50),
+
+    -- e.g. "song", "artist", "genre"
+    node_type varchar(50),
+
+   -- surrogate key, since attributes are not enough to uniquely identify
+    node_id GUID PRIMARY KEY
+);
+
+CREATE TABLE relations(
+    -- e.g. "is similar to", "is faster than"
+    rel_type varchar(40) primary key,
+    -- e.g. false for "is similar to" relations, but true for "is faster than"
+    is_directed boolean
+);
+
+CREATE TABLE edges(
+    source nodes NOT NULL REFERENCES nodes(node_name, node_type),
+    dest nodes NOT NULL,
+    rel relations NOT NULL,
+    -- e.g. similarity score
+    -- NOTE: irrelevant for "is by" relation between a song and an artist
+    score real
+)
+```
+In addition to the tables above, which implement the semantic network, we want the more traditional `songs` and `artists` tables:
+* `songs (name, node_id FK node, genre, artist FK artist, length, popularity, date, ...)`
+* `artists (name, node_id FK node, born, died, genres, ...)`
+
+With this schema, we could answer the question: "Play songs like despacito that are faster and more obscure" with the following rough procedure:
+1. Get all edges with `source="Despacito"` and `rel.type="is similar to"`
+2. Get speed and popularity of `"Despacito"` in `songs` table 
+3. `SELECT * from (1) NATURAL JOIN `songs` ` WHERE speed > 2.speed AND popularity < 2.popularity`
+
+*NOTE*: other joins are necessary to determine things like the `type` value of a `relation` field in an `edge` entity.
 
 # Requirements
 
