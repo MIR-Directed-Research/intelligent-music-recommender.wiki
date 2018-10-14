@@ -25,7 +25,7 @@ Answer questions like:
 ## Complex Functionality
 - What are some songs by Justin Timberlake that are similar to songs by Justin Bieber?
 - What are some songs that are more obscure than "Despacito"?
-  - This info is not easily represented by the semantic network; instead, we've decided to maintain more traditional relations for songs and artists, from which we could get info about obscurity based on play count
+  - This info is not easily represented by the semantic network; and so, we've decided to maintain more traditional relations for songs and artists *on the side*, from which we could get info about obscurity based on play count
 
 # Tech
 ## Database Technology and Schema
