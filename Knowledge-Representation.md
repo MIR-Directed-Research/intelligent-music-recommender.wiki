@@ -84,7 +84,7 @@ In addition to the tables above, which implement the semantic network, we want t
 With this schema, we could answer the question: "Play songs like despacito that are faster and more obscure" with the following rough procedure:
 1. Get all edges with `source="Despacito"` and `rel.type="is similar to"`
 2. Get speed and popularity of `"Despacito"` in `songs` table 
-3. `SELECT * from (1) NATURAL JOIN `songs` ` WHERE speed > 2.speed AND popularity < 2.popularity`
+3. `SELECT * from (1) NATURAL JOIN `songs` WHERE speed > 2.speed AND popularity < 2.popularity`
 
 *NOTE*: other joins are necessary to determine things like the `type` value of a `relation` field in an `edge` entity.
 
