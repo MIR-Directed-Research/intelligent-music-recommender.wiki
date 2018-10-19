@@ -41,17 +41,18 @@ Assuming that the requirements mentioned earlier are reasonably attainable in th
 
 Based on the features above, two main requirements arise:
 
-1) **Relational**
+### Relational
 - Queries about how entities relate to each other should be natural.
 
-2) **Dynamic**
+### Dynamic
 - We must be able to continuously both *add & modify* the knowledge base.
 - We want our Knowledge Representation system to adapt its knowledge and behaviour to new info.
   - e.g. We might introduce new info about artists similar to Justin Bieber. We want our system to change its answers to questions about artists similar to JB as appropriate.
 
-3) **NLP Interface**
+### NLP Interface
 - We expose a Natural Language interface to users and shoulder the burden of translating their input to SQL queries.
 
+#### Query Templates
 An initial, naive implementation approach involves a number of `SQL` query "templates"; for example, the query below finds all `dest` nodes that have a certain relationship with the provided `source` node:
 ```sql
 SELECT name
@@ -64,6 +65,7 @@ WHERE id in (
 ```
 This approach is likely sufficient for the early stages of our project, but it is not very sophisticated. It is limited by the set of relationships represented in the database, to which we constrain the caller's query.
 
+##### Phrases => Templates
 In any case, we might want to add sophistication at the NLP layer *before* we do our Knowledge Representation system. We want to be able to match a variety of phrases to their corresponding KR relationship; indeed, a variety of phrases could be mapped to a "similar to" query:
 * "Songs like this one"
 * "Similar songs to this one"
