@@ -39,17 +39,17 @@ Assuming that the requirements mentioned earlier are reasonably attainable in th
 
 # Requirements
 
-Based on the features above, two main requirements arise:
+Based on the features above, three main requirements arise:
 
-### Relational
+### 1) Relational
 - Queries about how entities relate to each other should be natural.
 
-### Dynamic
+### 2) Dynamic
 - We must be able to continuously both *add & modify* the knowledge base.
 - We want our Knowledge Representation system to adapt its knowledge and behaviour to new info.
   - e.g. We might introduce new info about artists similar to Justin Bieber. We want our system to change its answers to questions about artists similar to JB as appropriate.
 
-### NLP Interface
+### 3) NLP Interface
 - We expose a Natural Language interface to users and shoulder the burden of translating their input to SQL queries.
 
 #### Query Templates
