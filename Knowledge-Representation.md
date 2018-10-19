@@ -37,6 +37,38 @@ Assuming that the requirements mentioned earlier are reasonably attainable in th
   - Requires knowledge about relative popularity of music
   - Requires ability to find intersection of two requirements
 
+# Requirements
+
+Based on the features above, two main requirements arise:
+
+1) **Relational**
+- Queries about how entities relate to each other should be natural.
+
+2) **Dynamic**
+- We must be able to continuously both *add & modify* the knowledge base.
+- We want our Knowledge Representation system to adapt its knowledge and behaviour to new info.
+  - e.g. We might introduce new info about artists similar to Justin Bieber. We want our system to change its answers to questions about artists similar to JB as appropriate.
+
+3) **NLP Interface**
+- We expose a Natural Language interface to users and shoulder the burden of translating their input to SQL queries.
+
+An initial, naive implementation approach involves a number of `SQL` query "templates"; for example, the query below finds all `dest` nodes that have a certain relationship with the provided `source` node:
+```sql
+SELECT name
+FROM nodes
+WHERE id in (
+    SELECT dest
+    FROM edges join nodes on source == id
+    WHERE name = (?) AND rel == (?)
+);
+```
+This approach is likely sufficient for the early stages of our project, but it is not very sophisticated. It is limited by the set of relationships represented in the database, to which we constrain the caller's query.
+
+In any case, we might want to add sophistication at the NLP layer *before* we do our Knowledge Representation system. We want to be able to match a variety of phrases to their corresponding KR relationship; indeed, a variety of phrases could be mapped to a "similar to" query:
+* "Songs like this one"
+* "Similar songs to this one"
+* "More like this"
+
 # Tech
 ## Database 
 ### Overview
@@ -88,22 +120,6 @@ With this schema, we could answer the question: "Play songs like despacito that 
 3. `SELECT * from (1) NATURAL JOIN `songs` WHERE speed > 2.speed AND popularity < 2.popularity`
 
 *NOTE*: other joins are necessary to determine things like the `type` value of a `relation` field in an `edge` entity.
-
-# Requirements
-
-Based on the features above, two main requirements arise:
-
-1) **Relational**
-
-- We must be able to query relationally to find out about how entities relate to each other.
-
-2) **Dynamic**
-
-- We must be able to continuously both *add & modify* the knowledge base.
-
-3) **NLP Queries?**
-
-- Attention is due to how the queries will be constructed.
 
 # Research Materials
 ## [Representing Inheritance in a DB](https://stackoverflow.com/questions/3579079/how-can-you-represent-inheritance-in-a-database)
