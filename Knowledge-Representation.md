@@ -81,6 +81,7 @@ In addition to the tables above, which implement the semantic network, we want t
 * `songs (name, uri FK node, genre, artist FK artist, length, popularity, date, ...)`
 * `artists (name, uri FK node, born, died, genres, ...)`
 
+
 With this schema, we could answer the question: "Play songs like despacito that are faster and more obscure" with the following rough procedure:
 1. Get all edges with `source="Despacito"` and `rel.type="is similar to"`
 2. Get speed and popularity of `"Despacito"` in `songs` table 
@@ -105,6 +106,17 @@ Based on the features above, two main requirements arise:
 - Attention is due to how the queries will be constructed.
 
 # Research Materials
+## [Representing Inheritance in a DB](https://stackoverflow.com/questions/3579079/how-can-you-represent-inheritance-in-a-database)
+### Overview
+In our edge representation, we want to treat all nodes *abstractly*, regardless of whether they represent a song, an artist, or some other entity. *Class Table Inheritance*, as presented in the linked Stack Overflow answer, is a good candidate for our scenario.
+
+### Notes
+We should consider:
+* Keeping the `nodes.type` field so that we can easily find the corresponding child row (e.g. if `type=='song'` then the row is in `songs`).
+* We might want to make the tuple `(id, type)` primary key in `nodes` to **prevent multiple child rows** for a given `node` row.
+* We can use `ON CASCADE DELETE` to delete rows in child table when the corresponding row in the parent table, but the reverse direction is harder to enforce
+  * We might want to use triggers to enforce certain relationships between our tables.
+
 ## [ConceptNet](http://www.conceptnet.io)
 ### Overview
 ConceptNet is a semantic network represents "general knowledge"; internally, it represents the meaning of words and phrases with numerous different [*relations*](https://github.com/commonsense/conceptnet5/wiki/Relations). It is almost certainly broader in scope than our project, where we just want to represent relationships between songs, artists, albums, etc.
