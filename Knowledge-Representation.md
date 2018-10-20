@@ -131,7 +131,8 @@ In our edge representation, we want to treat all nodes *abstractly*, regardless 
 ### Notes
 We should consider:
 * Keeping the `nodes.type` field so that we can easily find the corresponding child row (e.g. if `type=='song'` then the row is in `songs`).
-* We might want to make the tuple `(id, type)` primary key in `nodes` to **prevent multiple child rows** for a given `node` row.
+* As an artifact of the schema design, it is possible to have multiple child rows for a given `node` row
+  * We might want to prevent this
 * We can use `ON CASCADE DELETE` to delete rows in child table when the corresponding row in the parent table, but the reverse direction is harder to enforce
   * We might want to use triggers to enforce certain relationships between our tables.
 
