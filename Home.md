@@ -3,7 +3,7 @@ Welcome to the intelligent-music-recommender wiki!
 We are working on creating a music knowledge agent with a natural language interface. This wiki documents our research and implementation efforts!
 
 ### Development
-* [Contributing](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Contributing)
+* [Contributing (environment setup and development workflows)](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Contributing)
 * [Configuring the CLI](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Configuring-the-CLI)
 * [Configuring the Knowledge-Base DB](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Configuring-the-Knowledge-Bases)
 
