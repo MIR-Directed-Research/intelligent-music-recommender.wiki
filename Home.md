@@ -5,7 +5,7 @@ We are working on creating a music knowledge agent with a natural language inter
 ### Development
 * [Contributing](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Contributing)
 * [Configuring the CLI](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Configuring-the-CLI)
-* [Configuring the Knowledge-Base DB]()
+* [Configuring the Knowledge-Base DB](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Configuring-the-Knowledge-Bases)
 
 ### Background and Technology
 * [Knowledge Representation](https://github.com/MIR-Directed-Research/intelligent-music-recommender/wiki/Knowledge-Representation)
